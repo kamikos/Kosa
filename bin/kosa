@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Thin wrapper so you can type `kosa ...` instead of `corepack pnpm --filter @kosa/cli kosa ...`.
+# Add this directory to PATH (e.g. `export PATH="/c/Hackaton/Kosa/bin:$PATH"` in ~/.bashrc).
+set -e
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_DIR="$(dirname "$SCRIPT_DIR")"
+exec corepack pnpm -C "$REPO_DIR" --filter @kosa/cli --silent kosa "$@"

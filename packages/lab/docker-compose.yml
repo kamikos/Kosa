@@ -1,0 +1,122 @@
+services:
+  scoreboard:
+    build: ./mock-scoreboard
+    container_name: kosa-lab-scoreboard
+    ports:
+      - "8000:8000"
+    environment:
+      CHECKER_URL: "http://checker:8002"
+      ATTACKER_URL: "http://attacker:8003"
+      AUTO_TICK_MS: "0"
+    networks:
+      lab: { ipv4_address: 10.60.1.10 }
+
+  submitter:
+    build: ./mock-submitter
+    container_name: kosa-lab-submitter
+    depends_on: [scoreboard]
+    ports:
+      - "8001:8001"
+    environment:
+      SCOREBOARD_URL: "http://scoreboard:8000"
+    networks:
+      lab: { ipv4_address: 10.60.1.11 }
+
+  notes-team7:
+    build: ./services/notes
+    container_name: kosa-lab-notes-team7
+    ports:
+      - "8087:8080"
+    environment:
+      TEAM_ID: "7"
+      SCOREBOARD_URL: "http://scoreboard:8000"
+    networks:
+      lab: { ipv4_address: 10.60.7.2 }
+
+  notes-team8:
+    build: ./services/notes
+    container_name: kosa-lab-notes-team8
+    ports:
+      - "8088:8080"
+    environment:
+      TEAM_ID: "8"
+      SCOREBOARD_URL: "http://scoreboard:8000"
+    networks:
+      lab: { ipv4_address: 10.60.8.2 }
+
+  notes-nop:
+    build: ./services/notes
+    container_name: kosa-lab-notes-nop
+    ports:
+      - "8089:8080"
+    environment:
+      TEAM_ID: "nop"
+      SCOREBOARD_URL: "http://scoreboard:8000"
+    networks:
+      lab: { ipv4_address: 10.60.0.2 }
+
+  vault-team7:
+    build: ./services/vault
+    container_name: kosa-lab-vault-team7
+    ports:
+      - "8187:8080"
+    environment:
+      TEAM_ID: "7"
+      SCOREBOARD_URL: "http://scoreboard:8000"
+    networks:
+      lab: { ipv4_address: 10.60.7.3 }
+
+  vault-team8:
+    build: ./services/vault
+    container_name: kosa-lab-vault-team8
+    ports:
+      - "8188:8080"
+    environment:
+      TEAM_ID: "8"
+      SCOREBOARD_URL: "http://scoreboard:8000"
+    networks:
+      lab: { ipv4_address: 10.60.8.3 }
+
+  vault-nop:
+    build: ./services/vault
+    container_name: kosa-lab-vault-nop
+    ports:
+      - "8189:8080"
+    environment:
+      TEAM_ID: "nop"
+      SCOREBOARD_URL: "http://scoreboard:8000"
+    networks:
+      lab: { ipv4_address: 10.60.0.3 }
+
+  checker:
+    build: ./mock-checker
+    container_name: kosa-lab-checker
+    depends_on: [notes-team7, notes-team8, notes-nop, vault-team7, vault-team8, vault-nop, scoreboard]
+    ports:
+      - "8002:8002"
+    environment:
+      SCOREBOARD_URL: "http://scoreboard:8000"
+      AUTO_TICK_MS: "0"
+    networks:
+      lab: { ipv4_address: 10.60.1.20 }
+
+  attacker:
+    build: ./mock-attacker
+    container_name: kosa-lab-attacker
+    depends_on: [notes-team7, notes-team8, notes-nop, vault-team7, vault-team8, vault-nop, submitter]
+    ports:
+      - "8003:8003"
+    environment:
+      SUBMITTER_URL: "http://submitter:8001/submit"
+      NOTES_TARGETS: "7:10.60.7.2,8:10.60.8.2,nop:10.60.0.2"
+      VAULT_TARGETS: "7:10.60.7.3,8:10.60.8.3,nop:10.60.0.3"
+      AUTO_TICK_MS: "0"
+    networks:
+      lab: { ipv4_address: 10.60.1.30 }
+
+networks:
+  lab:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.60.0.0/16

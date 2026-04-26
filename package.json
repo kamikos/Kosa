@@ -1,0 +1,34 @@
+{
+  "name": "kosa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agentic Attack/Defense CTF toolkit",
+  "type": "module",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "kosa": "corepack pnpm --filter @kosa/cli kosa",
+    "server": "corepack pnpm --filter @kosa/server start",
+    "lab:up": "corepack pnpm --filter @kosa/cli kosa lab up",
+    "lab:auto": "corepack pnpm --filter @kosa/cli kosa lab up --auto --tick-ms 15000",
+    "lab:verify": "corepack pnpm --filter @kosa/cli kosa lab verify",
+    "lab:down": "corepack pnpm --filter @kosa/cli kosa lab down",
+    "demo:clean": "corepack pnpm --filter @kosa/cli kosa lab clean-demo --config kosa.config.example.json",
+    "demo:attack-notes": "corepack pnpm --filter @kosa/cli kosa lab attack --service notes --target 7",
+    "demo:attack-vault": "corepack pnpm --filter @kosa/cli kosa lab attack --service vault --target 7",
+    "demo:patch-notes": "corepack pnpm --filter @kosa/cli kosa lab patch-notes --config kosa.config.example.json",
+    "demo:restore-notes": "corepack pnpm --filter @kosa/cli kosa lab restore-notes --config kosa.config.example.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

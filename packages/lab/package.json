@@ -1,0 +1,13 @@
+{
+  "name": "@kosa/lab",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "up": "docker compose up -d --build",
+    "down": "docker compose down -v",
+    "logs": "docker compose logs -f",
+    "build": "echo 'lab has no JS build step'",
+    "typecheck": "echo 'no-op'",
+    "test": "vitest run mock-scoreboard/game.test.js"
+  }
+}

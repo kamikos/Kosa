@@ -1,0 +1,48 @@
+{
+  "name": "@kosa/mcp-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./scoreboard": "./src/scoreboard.ts",
+    "./traffic": "./src/traffic.ts",
+    "./repo": "./src/repo.ts",
+    "./docker": "./src/docker.ts",
+    "./deploy": "./src/deploy.ts",
+    "./attack": "./src/attack.ts",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "kosa-mcp-scoreboard": "./dist/bin/scoreboard.js",
+    "kosa-mcp-traffic": "./dist/bin/traffic.js",
+    "kosa-mcp-repo": "./dist/bin/repo.js",
+    "kosa-mcp-docker": "./dist/bin/docker.js",
+    "kosa-mcp-deploy": "./dist/bin/deploy.js",
+    "kosa-mcp-attack": "./dist/bin/attack.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@kosa/core": "workspace:*",
+    "@kosa/adapter-scoreboard": "workspace:*",
+    "@kosa/adapter-traffic": "workspace:*",
+    "@kosa/adapter-deploy": "workspace:*",
+    "@kosa/adapter-submit": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "dockerode": "^4.0.2",
+    "drizzle-orm": "^0.33.0",
+    "simple-git": "^3.27.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/dockerode": "^3.3.31",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "@kosa/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "bin": { "kosa": "./src/index.ts" },
+  "scripts": {
+    "kosa": "tsx src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@kosa/core": "workspace:*",
+    "@kosa/adapter-scoreboard": "workspace:*",
+    "@kosa/adapter-traffic": "workspace:*",
+    "@kosa/adapter-deploy": "workspace:*",
+    "@kosa/adapter-submit": "workspace:*",
+    "@kosa/agents": "workspace:*",
+    "commander": "^12.1.0",
+    "drizzle-orm": "^0.33.0",
+    "picocolors": "^1.1.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

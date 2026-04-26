@@ -1,0 +1,5 @@
+services:
+  scoreboard:
+    environment:
+      AUTO_TICK_MS: "${KOSA_LAB_AUTO_TICK_MS:-15000}"
+      AUTO_ATTACKS: "${KOSA_LAB_AUTO_ATTACKS:-0}"
